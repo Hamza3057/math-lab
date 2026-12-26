@@ -25,7 +25,9 @@ def demander_choix() -> str:
 
 
 def tracer(x, y, titre):
-    plt.plot(x, y)
+    plt.plot(x, y, label="f(x)")
+    plt.plot(x, np.gradient(y, x), "--", label="f'(x)")
+    plt.legend()
     plt.title(titre)
     plt.xlabel("x")
     plt.ylabel("y")
