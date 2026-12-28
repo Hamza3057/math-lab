@@ -1,27 +1,27 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-MENU = (
-    "a = fonction x²\n"
-    "b = fonction x³\n"
-    "c = fonction sin(x)\n"
-    "d = fonction cos(x)\n"
-    "e = fonction exp(x)\n"
-    "f = fonction ln(x)\n"
-    "g = fonction 1/x\n"
-    "h = fonction tan(x)\n"
-    "i = fonction racine²"
-)
-VALID_CHOICES = ("a", "b", "c", "d", "e", "f", "g", "h", "i")
+MENU = {
+    "a": (lambda x: x**2, "fonction x²", -10, 10),
+    "b": (lambda x: x**3, "fonction x³", -10, 10),
+    "c": (np.sin, "fonction sin(x)", -10, 10),
+    "d": (np.cos, "fonction cos(x)", -10, 10),
+    "e": (np.exp, "fonction exp(x)", -10, 10),
+    "f": (np.log, "fonction ln(x)", 0.1, 10),
+    "g": (lambda x: 1 / x, "fonction 1/x", 0.1, 10),
+    "h": (np.tan, "fonction tan(x)", 0.1, 10),
+    "i": (np.sqrt, "fonction racine²", 0.1, 10),
+}
 
 
 def demander_choix() -> str:
     while True:
-        print(MENU)
+        for cle, infos in MENU.items():
+            print(f"{cle} = {infos[1]}")
         choice = input(": ").strip().lower()
-        if choice in VALID_CHOICES:
+        if choice in MENU:
             return choice
-        print("Entrée invalide. Choisissez uniquement une lettre entre a et i.\n")
+        print("Entrée invalide. Choisissez uniquement une lettre du menu.\n")
 
 
 def tracer(x, y, titre):
@@ -36,48 +36,7 @@ def tracer(x, y, titre):
 
 
 choice = demander_choix()
-
-if choice == "a":
-    x = np.linspace(-10, 10, 100)
-    y = x**2
-    tracer(x, y, "Fonction x²")
-
-elif choice == "b":
-    x = np.linspace(-10, 10, 100)
-    y = x**3
-    tracer(x, y, "Fonction x³")
-
-elif choice == "c":
-    x = np.linspace(-10, 10, 100)
-    y = np.sin(x)
-    tracer(x, y, "Fonction sin(x)")
-
-elif choice == "d":
-    x = np.linspace(-10, 10, 100)
-    y = np.cos(x)
-    tracer(x, y, "Fonction cos(x)")
-
-elif choice == "e":
-    x = np.linspace(-10, 10, 100)
-    y = np.exp(x)
-    tracer(x, y, "Fonction exp(x)")
-
-elif choice == "f":
-    x = np.linspace(0.1, 10, 100)
-    y = np.log(x)
-    tracer(x, y, "Fonction ln(x)")
-
-elif choice == "g":
-    x = np.linspace(0.1, 10, 100)
-    y = 1 / x
-    tracer(x, y, "Fonction 1/x")
-
-elif choice == "h":
-    x = np.linspace(0.1, 10, 100)
-    y = np.tan(x)
-    tracer(x, y, "Fonction tan(x)")
-
-elif choice == "i":
-    x = np.linspace(0.1, 10, 100)
-    y = np.sqrt(x)
-    tracer(x, y, "Fonction racine²")
+fn, titre, xmin, xmax = MENU[choice]
+x = np.linspace(xmin, xmax, 100)
+y = fn(x)
+tracer(x, y, titre)
